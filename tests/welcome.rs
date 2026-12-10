@@ -2,7 +2,12 @@ use laravel::testing::prelude::*;
 
 #[laravel::test]
 async fn the_welcome_page_renders(app: Application) {
-    app.get("/").await.assert_ok().assert_inertia().component("welcome");
+    app.get("/")
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("welcome")
+        .missing("laravelVersion");
 }
 
 #[laravel::test]
