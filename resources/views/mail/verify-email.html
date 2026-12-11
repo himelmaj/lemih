@@ -1,0 +1,8 @@
+{% extends "laravel::mail.message" %}
+{% import "laravel::mail.components" as mail %}
+{% block content %}
+    <h1>Verifica tu correo</h1>
+    <p>Confirma esta dirección para acceder a tu cuenta de {{ app_name }}.</p>
+    {{ mail.button("Verificar correo", url) }}
+    <p>El enlace caduca en 60 minutos. Si no has creado una cuenta, puedes ignorar este mensaje.</p>
+{% endblock %}

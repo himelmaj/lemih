@@ -142,3 +142,28 @@
         @apply font-sans;
     }
 }
+
+@layer utilities {
+    .account-page [data-slot='input'] {
+        @apply h-11 text-base md:text-sm;
+    }
+
+    .account-page [data-slot='button'] {
+        @apply min-h-11 text-sm transition-colors motion-reduce:transition-none;
+    }
+
+    .account-page [data-slot='field-label'] {
+        @apply text-sm;
+    }
+
+    .account-link {
+        @apply text-sm font-medium text-foreground underline decoration-muted-foreground/50 underline-offset-4 hover:decoration-current;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .account-page :is(input, button) {
+            transition: none;
+            translate: none;
+        }
+    }
+}
